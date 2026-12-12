@@ -1,0 +1,8 @@
+{
+  "fixture": "generated harmonic test tone; not human speech",
+  "sample_rate_hz": 16000,
+  "duration_seconds": 2.5,
+  "input_si_sdr_db": 3.3065238104235766,
+  "spectral_gate_si_sdr_db": 11.984342485434368,
+  "enhancement": "classic STFT spectral gate baseline; no trained model or speech benchmark"
+}

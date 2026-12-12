@@ -1,0 +1,12 @@
+{
+  "source": "LibriSpeech / OpenSLR SLR12, CC BY 4.0",
+  "recording_id": "1272-128104-0000",
+  "noise": "seeded additive stationary Gaussian noise",
+  "enhancer": "classic STFT spectral gate; no trained neural weights",
+  "sample_rate_hz": 16000,
+  "duration_seconds": 6.205,
+  "input_si_sdr_db": 7.670443111464581,
+  "output_si_sdr_db": 13.158289082816408,
+  "si_sdr_change_db": 5.487845971351827,
+  "speech_quality_metrics": "PESQ/STOI not run; SI-SDR is not a perceptual listening score"
+}

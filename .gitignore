@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+data/pairs/
+data/dns*/
+*.pt
+!results/masknet.pt
+!docs/data/masknet.pt
+*.pth
+*.ckpt

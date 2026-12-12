@@ -1,0 +1,15 @@
+# Audio data, licensing, and attribution
+
+## Included speech excerpt
+
+`librispeech-clean-sample.wav` is utterance `1272-128104-0000` from the LibriSpeech ASR corpus, accessed from the small 73-utterance `librispeech_asr_demo` mirror. LibriSpeech is distributed through [OpenSLR SLR12](https://www.openslr.org/12/) and the [OpenSLR Hugging Face dataset card](https://huggingface.co/datasets/openslr/librispeech_asr), which identifies **CC BY 4.0**. The reduced training example selects 24 utterances from that tiny mirror; all come from speaker 1272. The sample's spoken text is provided by the corpus. Attribution: Panayotov, Chen, Povey & Khudanpur, “Librispeech: an ASR corpus based on public domain audio books,” ICASSP 2015, DOI [10.1109/ICASSP.2015.7178964](https://doi.org/10.1109/ICASSP.2015.7178964). The redistributed excerpt is for technical demonstration, not a representative speech benchmark.
+
+`librispeech-noisy-sample.wav` and `librispeech-spectral-gate-sample.wav` are adaptations of that excerpt: a short noise-only lead-in and deterministic additive Gaussian noise are added, then a classic STFT spectral gate is applied. The exact transformation and measured SI-SDR values are written by `python -m src.demo` to `results/speech-demo-metrics.json`. These files demonstrate the processing path; they do not demonstrate neural speech restoration.
+
+## Larger training data
+
+The [Microsoft DNS Challenge repository](https://github.com/microsoft/DNS-Challenge) provides scripts and data lists, but its README describes a roughly 550 GB archive / 1 TB unpacked corpus with source-specific terms. The upstream notes list multiple component licenses (for example, LibriVox public domain, VocalSet CC BY 4.0, Freesound CC0 subset, DEMAND CC BY-SA 3.0, and OpenSLR room impulse responses under Apache 2.0). **There is no single blanket license for every DNS audio file.** The project therefore does not bundle the full DNS corpus. Select a small, license-compatible subset, retain each source's attribution and terms, and prepare aligned `clean/` and `noisy/` WAV pairs before using `src/train.py`.
+
+The checked-in reduced model run was created with `src.prepare_pairs`: it downloads the 73-row test mirror, deterministically selects 24 utterances (all from speaker 1272 in this compact mirror), creates one seeded Gaussian-noise mixture per utterance at an assigned 5/10/15/20 dB SNR, and keeps a clip-level 19/5 train/validation split. `results/masknet-validation-audio/` contains the clean/noisy/enhanced files for one held-out utterance; its source ID is recorded in `results/masknet.json`. The reusable training pairs are not stored; `data/pairs/` is gitignored. Re-run the preparation command to regenerate them.
+
+For a small lawful training subset, pair CC BY 4.0 LibriSpeech clean utterances with noise you have rights to use (for example, noise samples specifically released as CC0); preserve the individual source IDs and attribution. Do not treat a public download URL as a license grant.
