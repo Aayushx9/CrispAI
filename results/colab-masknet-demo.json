@@ -1,0 +1,43 @@
+{
+  "paired_files": 24,
+  "train_files": 19,
+  "validation_files": 5,
+  "epochs": 2,
+  "max_seconds_per_pair": 5,
+  "validation_audio_id": "1272-135031-0012",
+  "training_device": "cpu",
+  "training_loss": [
+    0.1825726330280304,
+    0.18171262741088867
+  ],
+  "mean_validation_si_sdr_input_db": 12.447461009245945,
+  "mean_validation_si_sdr_output_db": 12.584130391984294,
+  "validation_pairs": [
+    {
+      "file_id": "1272-135031-0012",
+      "si_sdr_input_db": 14.996100348729833,
+      "si_sdr_output_db": 15.154527350815421
+    },
+    {
+      "file_id": "1272-141231-0014",
+      "si_sdr_input_db": 14.449035655540213,
+      "si_sdr_output_db": 14.58175698001879
+    },
+    {
+      "file_id": "1272-128104-0004",
+      "si_sdr_input_db": 7.142203240921838,
+      "si_sdr_output_db": 7.257056506808858
+    },
+    {
+      "file_id": "1272-141231-0017",
+      "si_sdr_input_db": 9.989360107542582,
+      "si_sdr_output_db": 10.136676913418851
+    },
+    {
+      "file_id": "1272-135031-0024",
+      "si_sdr_input_db": 15.660605693495262,
+      "si_sdr_output_db": 15.790634208859553
+    }
+  ],
+  "limitations": "SI-SDR is a signal metric; listening and speech-perception metrics are also required."
+}

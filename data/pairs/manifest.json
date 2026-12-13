@@ -1,0 +1,176 @@
+{
+  "source": "https://huggingface.co/datasets/hf-internal-testing/librispeech_asr_demo/resolve/main/clean/validation-00000-of-00001.parquet?download=true",
+  "source_license": "CC BY 4.0; attribution required",
+  "seed": 42,
+  "pairs": 24,
+  "files": [
+    {
+      "id": "1272-141231-0011",
+      "sample_rate": 16000,
+      "duration_seconds": 5.015,
+      "synthetic_noise_snr_db": 20.0,
+      "source_dataset": "LibriSpeech / OpenSLR SLR12"
+    },
+    {
+      "id": "1272-135031-0014",
+      "sample_rate": 16000,
+      "duration_seconds": 1.74,
+      "synthetic_noise_snr_db": 5.0,
+      "source_dataset": "LibriSpeech / OpenSLR SLR12"
+    },
+    {
+      "id": "1272-135031-0018",
+      "sample_rate": 16000,
+      "duration_seconds": 2.4449375,
+      "synthetic_noise_snr_db": 20.0,
+      "source_dataset": "LibriSpeech / OpenSLR SLR12"
+    },
+    {
+      "id": "1272-135031-0011",
+      "sample_rate": 16000,
+      "duration_seconds": 3.18,
+      "synthetic_noise_snr_db": 20.0,
+      "source_dataset": "LibriSpeech / OpenSLR SLR12"
+    },
+    {
+      "id": "1272-135031-0006",
+      "sample_rate": 16000,
+      "duration_seconds": 4.09,
+      "synthetic_noise_snr_db": 20.0,
+      "source_dataset": "LibriSpeech / OpenSLR SLR12"
+    },
+    {
+      "id": "1272-135031-0024",
+      "sample_rate": 16000,
+      "duration_seconds": 14.47,
+      "synthetic_noise_snr_db": 15.0,
+      "source_dataset": "LibriSpeech / OpenSLR SLR12"
+    },
+    {
+      "id": "1272-141231-0023",
+      "sample_rate": 16000,
+      "duration_seconds": 8.66,
+      "synthetic_noise_snr_db": 10.0,
+      "source_dataset": "LibriSpeech / OpenSLR SLR12"
+    },
+    {
+      "id": "1272-141231-0029",
+      "sample_rate": 16000,
+      "duration_seconds": 6.88,
+      "synthetic_noise_snr_db": 15.0,
+      "source_dataset": "LibriSpeech / OpenSLR SLR12"
+    },
+    {
+      "id": "1272-141231-0015",
+      "sample_rate": 16000,
+      "duration_seconds": 5.68,
+      "synthetic_noise_snr_db": 10.0,
+      "source_dataset": "LibriSpeech / OpenSLR SLR12"
+    },
+    {
+      "id": "1272-141231-0008",
+      "sample_rate": 16000,
+      "duration_seconds": 4.595,
+      "synthetic_noise_snr_db": 20.0,
+      "source_dataset": "LibriSpeech / OpenSLR SLR12"
+    },
+    {
+      "id": "1272-141231-0005",
+      "sample_rate": 16000,
+      "duration_seconds": 5.81,
+      "synthetic_noise_snr_db": 15.0,
+      "source_dataset": "LibriSpeech / OpenSLR SLR12"
+    },
+    {
+      "id": "1272-141231-0017",
+      "sample_rate": 16000,
+      "duration_seconds": 3.735,
+      "synthetic_noise_snr_db": 10.0,
+      "source_dataset": "LibriSpeech / OpenSLR SLR12"
+    },
+    {
+      "id": "1272-135031-0009",
+      "sample_rate": 16000,
+      "duration_seconds": 1.91,
+      "synthetic_noise_snr_db": 15.0,
+      "source_dataset": "LibriSpeech / OpenSLR SLR12"
+    },
+    {
+      "id": "1272-135031-0003",
+      "sample_rate": 16000,
+      "duration_seconds": 4.755,
+      "synthetic_noise_snr_db": 15.0,
+      "source_dataset": "LibriSpeech / OpenSLR SLR12"
+    },
+    {
+      "id": "1272-128104-0004",
+      "sample_rate": 16000,
+      "duration_seconds": 29.4,
+      "synthetic_noise_snr_db": 5.0,
+      "source_dataset": "LibriSpeech / OpenSLR SLR12"
+    },
+    {
+      "id": "1272-135031-0010",
+      "sample_rate": 16000,
+      "duration_seconds": 8.995,
+      "synthetic_noise_snr_db": 5.0,
+      "source_dataset": "LibriSpeech / OpenSLR SLR12"
+    },
+    {
+      "id": "1272-141231-0020",
+      "sample_rate": 16000,
+      "duration_seconds": 4.32,
+      "synthetic_noise_snr_db": 5.0,
+      "source_dataset": "LibriSpeech / OpenSLR SLR12"
+    },
+    {
+      "id": "1272-135031-0002",
+      "sample_rate": 16000,
+      "duration_seconds": 11.475,
+      "synthetic_noise_snr_db": 5.0,
+      "source_dataset": "LibriSpeech / OpenSLR SLR12"
+    },
+    {
+      "id": "1272-128104-0007",
+      "sample_rate": 16000,
+      "duration_seconds": 9.24,
+      "synthetic_noise_snr_db": 10.0,
+      "source_dataset": "LibriSpeech / OpenSLR SLR12"
+    },
+    {
+      "id": "1272-135031-0012",
+      "sample_rate": 16000,
+      "duration_seconds": 2.04,
+      "synthetic_noise_snr_db": 15.0,
+      "source_dataset": "LibriSpeech / OpenSLR SLR12"
+    },
+    {
+      "id": "1272-141231-0031",
+      "sample_rate": 16000,
+      "duration_seconds": 7.115,
+      "synthetic_noise_snr_db": 15.0,
+      "source_dataset": "LibriSpeech / OpenSLR SLR12"
+    },
+    {
+      "id": "1272-141231-0032",
+      "sample_rate": 16000,
+      "duration_seconds": 4.48,
+      "synthetic_noise_snr_db": 10.0,
+      "source_dataset": "LibriSpeech / OpenSLR SLR12"
+    },
+    {
+      "id": "1272-141231-0012",
+      "sample_rate": 16000,
+      "duration_seconds": 7.74,
+      "synthetic_noise_snr_db": 20.0,
+      "source_dataset": "LibriSpeech / OpenSLR SLR12"
+    },
+    {
+      "id": "1272-141231-0014",
+      "sample_rate": 16000,
+      "duration_seconds": 7.305,
+      "synthetic_noise_snr_db": 15.0,
+      "source_dataset": "LibriSpeech / OpenSLR SLR12"
+    }
+  ]
+}
