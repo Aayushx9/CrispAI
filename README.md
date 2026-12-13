@@ -1,25 +1,49 @@
-# CrispAI · Speech enhancement research prototype
+# CrispAI — Speech Enhancement Research Prototype
 
-This project includes audio loading/resampling, waveform and spectrogram analysis, a transparent STFT spectral-gate baseline, SI-SDR evaluation, and a compact PyTorch spectrogram-mask network with a paired-WAV training/evaluation command. The included spoken sample is LibriSpeech under CC BY 4.0; reproducible noisy and enhanced files are derived from it with seeded additive noise.
+> **Project website: [CrispAI on GitHub Pages](https://aayushx9.github.io/CrispAI/)** — verified live (HTTP 200; title matched on 2026-12-12).  
+> Repository: [Aayushx9/CrispAI](https://github.com/Aayushx9/CrispAI)
 
-**Project site:** `docs/index.html` (not published) · **Repository:** not created · **Colab:** notebook is ready after a repository URL is added once one exists.
+CrispAI provides audio loading and analysis, an interpretable STFT spectral-gate baseline, and a compact PyTorch spectrogram-mask network trained on paired clean/noisy audio. The interactive app accepts audio uploads, plays or downloads the enhanced result, displays a before/after waveform, and computes SI-SDR when an aligned clean reference is supplied.
 
-![Attributed speech waveform comparison](assets/plots/audio-waveform-comparison.png)
+![CrispAI Gradio app after processing a held-out noisy and clean audio pair](assets/screenshots/interactive-demo.png)
 
-## Reproduce
+## Features and workflow
+
+- Upload noisy audio and optionally an aligned clean reference.
+- Select the trained MaskNet checkpoint or the spectral-gate baseline.
+- Listen to and download the enhanced WAV; inspect waveform and reference SI-SDR.
+- Reproduce the audio fixture, paired-data training, and held-out evaluation from Python.
+- Run CPU for the reduced experiment; a CUDA/Colab GPU can accelerate larger experiments.
+
+## Run locally
 
 ```bash
+python -m venv .venv
+# Activate the environment, then:
 python -m pip install -r requirements.txt
-python -m src.demo
+python -m src.demo                 # reproduce baseline audio and plots
+python -m src.app                  # launch at http://127.0.0.1:7860
 python -m pytest -q
 ```
 
-The six-second speech fixture's SI-SDR changed from **7.67 dB** noisy to **13.16 dB** after the classic spectral gate (**+5.49 dB** on this constructed mixture). This is a signal metric on one excerpt with generated stationary noise, not a perceptual speech-quality result. PESQ/STOI are optional and were not run. Functional audio is available in `data/librispeech-noisy-sample.wav` and `data/librispeech-spectral-gate-sample.wav`.
+To retrain the reduced paired model:
 
-Optional metric adapters: install `pesq` and `pystoi` to use `optional_speech_metrics()`. Their scores still need suitable clean references, sampling-rate constraints, and perceptual interpretation.
+```bash
+python -m src.prepare_pairs --output data/pairs --max-clips 24
+python -m src.train --pairs data/pairs --output results/masknet.pt --epochs 2
+```
 
-## Neural training path and limits
+## Notebook
 
-`src/audio_enhancement.py` defines a small PyTorch mask network. For a reduced train/test run, `python -m src.prepare_pairs --output data/pairs --max-clips 24` downloads a compact LibriSpeech-derived sample and creates reproducible noisy/clean pairs; then `python -m src.train --pairs data/pairs --output results/masknet.pt --epochs 2` trains and evaluates it. The current CPU run uses 19 training and five held-out utterances, with mean validation SI-SDR 12.45 dB → 12.58 dB over two epochs. The small checkpoint and held-out audio are included. All 24 clips come from one LibriSpeech speaker and synthetic Gaussian noise, so these measurements are a narrow proof of concept—not a DNS benchmark or a claim of broad speech restoration. The CLI auto-selects CUDA when available (`--device cpu|cuda` is explicit); this reduced run is CPU-runnable, while larger curated corpora can use a Colab GPU. DNS Challenge material is large and assembled from sources with distinct terms; see [`data/DATASET-SOURCE.md`](data/DATASET-SOURCE.md) before selecting a training subset. The neural model's held-out audio is distinct from the original spectral-gate sample.
+- Full executable notebook: [`notebooks/FULL_NOTEBOOK_CrispAI.ipynb`](notebooks/FULL_NOTEBOOK_CrispAI.ipynb)
+- [Google Colab link — pending upload of this notebook to the repository](https://colab.research.google.com/github/Aayushx9/CrispAI/blob/main/notebooks/FULL_NOTEBOOK_CrispAI.ipynb)
 
-No PESQ/STOI improvement or speech restoration claim is made. Missing information cannot be reconstructed; a model can also remove desired speech or distort timbre. The earlier portfolio card claimed a DNS-trained transformer and PESQ 3.2; no supporting model or evaluation was found. This CrispAI package reports only its reproduced baseline and small paired-data experiment. No project license is selected pending confirmation of rights. See [`DEPLOYMENT.md`](DEPLOYMENT.md).
+The notebook prepares the paired sample, trains/evaluates the network, and launches the same interface. Colab sharing uses a temporary tunnel that ends with the runtime; it is not permanent hosting.
+
+## Results and limitations
+
+On the six-second constructed speech/noise fixture, SI-SDR changed from **7.67 dB** noisy to **13.16 dB** after the spectral gate (**+5.49 dB** for that mixture). The small MaskNet run used 19 training and five held-out utterances from one speaker; mean validation SI-SDR changed from **12.45 dB** to **12.58 dB** over two epochs. Neither result is a perceptual quality measure or broad restoration claim. PESQ/STOI were not run. Models can remove desired speech or distort timbre; they cannot reconstruct missing information.
+
+## Dataset attribution, credits, and license
+
+The included LibriSpeech sample is from OpenSLR SLR12 / the OpenSLR Hugging Face mirror, identified as **CC BY 4.0**. Attribution and the compact training mirror details are in [`data/DATASET-SOURCE.md`](data/DATASET-SOURCE.md). All 24 reduced training clips come from one speaker and use seeded synthetic Gaussian noise; no full DNS corpus is bundled, and DNS source files have distinct licensing terms. The project credits Aayush Bharadwaj; no project license has been selected. GitHub Pages is a static project presentation, not an audio inference host.

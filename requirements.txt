@@ -5,4 +5,5 @@ soundfile>=0.12
 pyarrow>=14.0
 matplotlib>=3.7
 torch>=2.0
+gradio>=5.0,<7
 pytest>=7
