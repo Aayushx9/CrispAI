@@ -1,19 +1,33 @@
-# CrispAI — Speech Enhancement Research Prototype
+![CrispAI — audio engineering, signal analysis, and careful listening](assets/readme/crispai-banner.svg)
 
-> **Project website: [CrispAI on GitHub Pages](https://aayushx9.github.io/CrispAI/)** — verified live (HTTP 200; title matched on 2026-12-12).  
-> Repository: [Aayushx9/CrispAI](https://github.com/Aayushx9/CrispAI)
+# CrispAI · Speech Enhancement Research
 
-CrispAI provides audio loading and analysis, an interpretable STFT spectral-gate baseline, and a compact PyTorch spectrogram-mask network trained on paired clean/noisy audio. The interactive app accepts audio uploads, plays or downloads the enhanced result, displays a before/after waveform, and computes SI-SDR when an aligned clean reference is supplied.
+> **Current public site** (the redesign shown below is local and not deployed): [aayushx9.github.io/CrispAI](https://aayushx9.github.io/CrispAI/) · **Repository:** [Aayushx9/CrispAI](https://github.com/Aayushx9/CrispAI)
 
-![CrispAI Gradio app after processing a held-out noisy and clean audio pair](assets/screenshots/interactive-demo.png)
+CrispAI compares an STFT spectral-gate baseline with a compact paired-data MaskNet experiment. The rebuilt listening lab plays genuine saved WAV outputs, reports the matching measured SI-SDR values, and inspects a user-selected audio file locally in the browser without uploading or enhancing it.
 
-## Features and workflow
+![CrispAI listening lab comparing actual held-out audio and SI-SDR metrics](assets/readme/crispai-interactive-demo.png)
 
-- Upload noisy audio and optionally an aligned clean reference.
-- Select the trained MaskNet checkpoint or the spectral-gate baseline.
-- Listen to and download the enhanced WAV; inspect waveform and reference SI-SDR.
-- Reproduce the audio fixture, paired-data training, and held-out evaluation from Python.
-- Run CPU for the reduced experiment; a CUDA/Colab GPU can accelerate larger experiments.
+[View the full-page website capture, including local waveform inspection](assets/readme/crispai-website-final.png)
+
+## Signal path
+
+![CrispAI workflow: waveform, STFT, spectral gate or MaskNet, ISTFT, and listening/evaluation](assets/readme/crispai-workflow.svg)
+
+- Load mono audio and resample to 16 kHz.
+- Compare the classic STFT gate with the small convolutional magnitude-mask network.
+- Reconstruct the waveform and inspect saved before/after files.
+- Use SI-SDR only when a clean aligned reference is available; listen to the result as well.
+
+## Technology stack
+
+Python, NumPy, SciPy, librosa, SoundFile, PyTorch, Matplotlib, and Gradio for audio processing/training; the Pages lab uses HTML audio controls, CSS, and browser Web Audio APIs for local file inspection.
+
+## Measured outputs
+
+On the six-second constructed LibriSpeech/noise mixture, SI-SDR changes **7.67 → 13.16 dB** after the spectral gate (**+5.49 dB**). The reduced MaskNet run uses 19 train and five held-out clips from one speaker; mean validation SI-SDR changes **12.447 → 12.584 dB** over two epochs. Neither metric is a perceptual-quality score or broad generalization result.
+
+![Actual saved MaskNet held-out waveform and spectrogram comparison](assets/plots/audio-masknet-validation.png)
 
 ## Run locally
 
@@ -21,29 +35,18 @@ CrispAI provides audio loading and analysis, an interpretable STFT spectral-gate
 python -m venv .venv
 # Activate the environment, then:
 python -m pip install -r requirements.txt
-python -m src.demo                 # reproduce baseline audio and plots
-python -m src.app                  # launch at http://127.0.0.1:7860
+python -m src.demo                 # reproduce baseline outputs and plots
+python -m src.app                  # local audio enhancement UI at http://127.0.0.1:7860
 python -m pytest -q
+python -m http.server 8000 --directory docs   # static listening lab at localhost:8000
 ```
 
-To retrain the reduced paired model:
+The Pages site can analyze a selected browser-supported audio file under 50 MB for duration, sample rate, channels, RMS, peak, and waveform locally. Its enhancement players use precomputed Python outputs; uploaded audio is not denoised on Pages.
 
-```bash
-python -m src.prepare_pairs --output data/pairs --max-clips 24
-python -m src.train --pairs data/pairs --output results/masknet.pt --epochs 2
-```
+## Notebook, attribution, and limits
 
-## Notebook
+- [Project walkthrough and training path](notebooks/demo.ipynb) · [Open in Colab](https://colab.research.google.com/github/Aayushx9/CrispAI/blob/main/notebooks/demo.ipynb)
+- The expanded local notebook is [`notebooks/FULL_NOTEBOOK_CrispAI.ipynb`](notebooks/FULL_NOTEBOOK_CrispAI.ipynb); it is not yet present in the public repository tree.
+- The speech sample is LibriSpeech / OpenSLR SLR12, **CC BY 4.0**. See [`data/DATASET-SOURCE.md`](data/DATASET-SOURCE.md) for full attribution and data preparation.
 
-- Full executable notebook: [`notebooks/FULL_NOTEBOOK_CrispAI.ipynb`](notebooks/FULL_NOTEBOOK_CrispAI.ipynb)
-- [Google Colab link — pending upload of this notebook to the repository](https://colab.research.google.com/github/Aayushx9/CrispAI/blob/main/notebooks/FULL_NOTEBOOK_CrispAI.ipynb)
-
-The notebook prepares the paired sample, trains/evaluates the network, and launches the same interface. Colab sharing uses a temporary tunnel that ends with the runtime; it is not permanent hosting.
-
-## Results and limitations
-
-On the six-second constructed speech/noise fixture, SI-SDR changed from **7.67 dB** noisy to **13.16 dB** after the spectral gate (**+5.49 dB** for that mixture). The small MaskNet run used 19 training and five held-out utterances from one speaker; mean validation SI-SDR changed from **12.45 dB** to **12.58 dB** over two epochs. Neither result is a perceptual quality measure or broad restoration claim. PESQ/STOI were not run. Models can remove desired speech or distort timbre; they cannot reconstruct missing information.
-
-## Dataset attribution, credits, and license
-
-The included LibriSpeech sample is from OpenSLR SLR12 / the OpenSLR Hugging Face mirror, identified as **CC BY 4.0**. Attribution and the compact training mirror details are in [`data/DATASET-SOURCE.md`](data/DATASET-SOURCE.md). All 24 reduced training clips come from one speaker and use seeded synthetic Gaussian noise; no full DNS corpus is bundled, and DNS source files have distinct licensing terms. The project credits Aayush Bharadwaj; no project license has been selected. GitHub Pages is a static project presentation, not an audio inference host.
+The MaskNet run uses 24 utterances from one speaker with generated noise—not DNS-scale training. PESQ/STOI were not run. Noise reduction can remove desired speech; SI-SDR does not prove intelligibility. **Author:** Aayush Bharadwaj. No project license is selected.
