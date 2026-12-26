@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UXPosed: mark up the tricks</title><link rel="stylesheet" href="styles.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Sections"><a href="#proof">Marked-up page</a><a href="#method">Method</a><a href="#results">Results</a><a href="#app">App</a><a href="#limits">Limits</a></nav>
+<main id="main"><header><h1>Read the page <s>they want</s> with a red pen.</h1><p>UXPosed audits web pages for wording and markup that can pressure or mislead people, and shows the evidence for every mark.</p></header>
+<section id="proof"><h2>A marked-up page</h2><p>This coffee club is made up. The marks are the real output of the audit on it. Choose a numbered note.</p>
+<div class="two"><ol id="marks" class="sheet"></ol><aside id="note" aria-live="polite"></aside></div></section>
+<section id="method"><h2>Two kinds of evidence</h2><p><b>Detected</b> findings are facts in the markup, such as a box ticked by default. <b>Inferred</b> findings come from wording, matched by written rules or by a classifier trained on labelled examples. The rules explain themselves. The classifier catches more, but only says that a sentence looks similar to known cases.</p>
+<p>Page scripts are never executed. URL fetching is off by default, and when enabled it refuses private addresses, unsafe schemes, large responses and redirects to blocked hosts.</p></section>
+<section id="results"><h2>How much each approach catches</h2><p id="lead"></p><div id="bars"></div></section>
+<section id="app"><h2>The application</h2><p>This page is static. Audit your own HTML in the Gradio app, run locally or from the notebook.</p><img src="assets/app-results.png" alt="UXPosed application listing findings for the example page" loading="lazy">
+<pre tabindex="0">pip install -r requirements.txt
+python app.py</pre><p><a href="https://colab.research.google.com/github/Aayushx9/UXPosed/blob/main/notebooks/project_experiment.ipynb">Open the notebook in Colab</a> · <a href="https://github.com/Aayushx9/UXPosed">Source on GitHub</a></p></section>
+<section id="limits"><h2>Limits</h2><p>The scores come from short English shopping text with equal numbers of positive and negative examples, so real pages will give more false alarms. Layout, images, colour contrast from stylesheets and script behaviour are not analysed. A finding is a reason to look, not proof of intent or a legal judgement.</p></section></main>
+<script src="data.js"></script><script src="script.js"></script></body></html>
