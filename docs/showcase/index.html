@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CrispAI: hear the noise go</title><link rel="stylesheet" href="styles.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Sections"><a href="#listen">Listen</a><a href="#method">Method</a><a href="#results">Results</a><a href="#app">App</a><a href="#limits">Limits</a></nav>
+<main id="main"><header><div class="bars" aria-hidden="true"></div><h1>Hear the noise leave.</h1><p>CrispAI cleans noisy speech with a small pretrained neural network and a transparent signal processing baseline, then measures both against the clean original.</p></header>
+<section id="listen"><h2>Listening booth</h2><p>These recordings were produced by the project code. One speech clip is mixed with four noises at 5 dB. Switch versions while it plays and the position is kept.</p>
+<div class="seg" id="noises" role="group" aria-label="Noise type"></div><div class="seg" id="kinds" role="group" aria-label="Version"></div>
+<audio id="player" controls preload="metadata"></audio><p id="now" aria-live="polite"></p>
+<img id="spec" src="assets/Babble.png" alt="Waveforms and spectrograms before and after RNNoise" width="1210" height="660"></section>
+<section id="method"><h2>Two routes to quieter speech</h2><div class="two"><div><h3>RNNoise</h3><p>A compact recurrent network by Xiph, used as released. It processes 48 kHz mono in short frames. Its delay is removed so before and after stay aligned.</p></div><div><h3>Spectral gate</h3><p>Takes a low percentile of each frequency band as the noise floor and turns down whatever sits near it. No learning, and easy to inspect.</p></div></div></section>
+<section id="results"><h2>Measured on 96 mixtures</h2><p>Eight speech clips, four noises and three signal-to-noise ratios. Higher is better for all three measures.</p>
+<div class="seg" id="metrics" role="group" aria-label="Metric"></div><div id="chart"></div><p id="rtf"></p></section>
+<section id="app"><h2>The application</h2><p>This page is static. Enhancing your own recordings happens in the Gradio app, run locally or from the notebook.</p><img src="assets/app-results.png" alt="CrispAI application after enhancing a recording" loading="lazy">
+<pre tabindex="0">pip install -r requirements.txt
+python app.py</pre><p><a href="https://colab.research.google.com/github/Aayushx9/CrispAI/blob/main/notebooks/project_experiment.ipynb">Open the notebook in Colab</a> · <a href="https://github.com/Aayushx9/CrispAI">Source on GitHub</a></p></section>
+<section id="limits"><h2>Limits</h2><p>Nothing here was trained by this project: RNNoise is a pretrained model. The test set is small, noise is simply added to speech, and there is no reverberation or human listening study. Removing noise can also dull or clip quiet speech, so listen before trusting a score.</p></section></main>
+<script src="data.js"></script><script src="script.js"></script></body></html>
