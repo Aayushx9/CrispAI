@@ -1,52 +1,46 @@
-![CrispAI — audio engineering, signal analysis, and careful listening](assets/readme/crispai-banner.svg)
+# CrispAI
 
-# CrispAI · Speech Enhancement Research
+<p align="justify">Speech noise reduction you can check by ear: a pretrained RNNoise model and a spectral gating baseline, a Gradio app, and a reproducible evaluation against clean references. No paid API, no GPU and no model download beyond the Python packages.</p>
 
-> **Current public site** (the redesign shown below is local and not deployed): [aayushx9.github.io/CrispAI](https://aayushx9.github.io/CrispAI/) · **Repository:** [Aayushx9/CrispAI](https://github.com/Aayushx9/CrispAI)
+![CrispAI application](showcase/assets/app-results.png)
 
-CrispAI compares an STFT spectral-gate baseline with a compact paired-data MaskNet experiment. The rebuilt listening lab plays genuine saved WAV outputs, reports the matching measured SI-SDR values, and inspects a user-selected audio file locally in the browser without uploading or enhancing it.
-
-![CrispAI listening lab comparing actual held-out audio and SI-SDR metrics](assets/readme/crispai-interactive-demo.png)
-
-[View the full-page website capture, including local waveform inspection](assets/readme/crispai-website-final.png)
-
-## Signal path
-
-![CrispAI workflow: waveform, STFT, spectral gate or MaskNet, ISTFT, and listening/evaluation](assets/readme/crispai-workflow.svg)
-
-- Load mono audio and resample to 16 kHz.
-- Compare the classic STFT gate with the small convolutional magnitude-mask network.
-- Reconstruct the waveform and inspect saved before/after files.
-- Use SI-SDR only when a clean aligned reference is available; listen to the result as well.
-
-## Technology stack
-
-Python, NumPy, SciPy, librosa, SoundFile, PyTorch, Matplotlib, and Gradio for audio processing/training; the Pages lab uses HTML audio controls, CSS, and browser Web Audio APIs for local file inspection.
-
-## Measured outputs
-
-On the six-second constructed LibriSpeech/noise mixture, SI-SDR changes **7.67 → 13.16 dB** after the spectral gate (**+5.49 dB**). The reduced MaskNet run uses 19 train and five held-out clips from one speaker; mean validation SI-SDR changes **12.447 → 12.584 dB** over two epochs. Neither metric is a perceptual-quality score or broad generalization result.
-
-![Actual saved MaskNet held-out waveform and spectrogram comparison](assets/plots/audio-masknet-validation.png)
-
-## Run locally
-
+## Run
 ```bash
 python -m venv .venv
-# Activate the environment, then:
-python -m pip install -r requirements.txt
-python -m src.demo                 # reproduce baseline outputs and plots
-python -m src.app                  # local audio enhancement UI at http://127.0.0.1:7860
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python app.py                      # upload, record, or create a demo mix
+python -m src.evaluation.benchmark # regenerate results and showcase audio
 python -m pytest -q
-python -m http.server 8000 --directory docs   # static listening lab at localhost:8000
 ```
+Notebook: [notebooks/project_experiment.ipynb](notebooks/project_experiment.ipynb) or [open in Colab](https://colab.research.google.com/github/Aayushx9/CrispAI/blob/main/notebooks/project_experiment.ipynb).
 
-The Pages site can analyze a selected browser-supported audio file under 50 MB for duration, sample rate, channels, RMS, peak, and waveform locally. Its enhancement players use precomputed Python outputs; uploaded audio is not denoised on Pages.
+### Supported platforms
+| Platform | RNNoise wheel | Status |
+|---|---|---|
+| Linux x86_64, Python 3.12 | 0.4.6 | Tested |
+| Linux aarch64, Windows x86_64 | 0.4.6 | Wheel resolves, not run |
+| macOS 15 / macOS 14 | 0.4.3 / 0.3.8 | Wheel resolves, not run on a Mac |
+| macOS 13 or older | none | RNNoise unavailable; only the spectral gate works |
 
-## Notebook, attribution, and limits
+The code loads the native library inside `pyrnnoise` directly, so differences in its Python wrapper do not matter. If tests report that RNNoise is not installed, check the output of `pip install -r requirements.txt`.
 
-- [Project walkthrough and training path](notebooks/demo.ipynb) · [Open in Colab](https://colab.research.google.com/github/Aayushx9/CrispAI/blob/main/notebooks/demo.ipynb)
-- The expanded local notebook is [`notebooks/FULL_NOTEBOOK_CrispAI.ipynb`](notebooks/FULL_NOTEBOOK_CrispAI.ipynb); it is not yet present in the public repository tree.
-- The speech sample is LibriSpeech / OpenSLR SLR12, **CC BY 4.0**. See [`data/DATASET-SOURCE.md`](data/DATASET-SOURCE.md) for full attribution and data preparation.
+## Results
+Mean of 96 mixtures (8 clips, 4 noises, 0, 5 and 10 dB).
 
-The MaskNet run uses 24 utterances from one speaker with generated noise—not DNS-scale training. PESQ/STOI were not run. Noise reduction can remove desired speech; SI-SDR does not prove intelligibility. **Author:** Aayush Bharadwaj. No project license is selected.
+| Method | SI-SDR (dB) | STOI | PESQ (wb) | Seconds per audio second |
+|---|---|---|---|---|
+| RNNoise (neural) | 9.89 | 0.911 | 1.585 | 0.0744 |
+| Spectral gate (DSP baseline) | 6.12 | 0.860 | 1.278 | 0.0023 |
+| Unprocessed | 5.00 | 0.855 | 1.201 | n/a |
+
+RNNoise is used as released. This project did not train it.
+
+## Documentation
+[Architecture](docs/ARCHITECTURE.md) · [Data and evaluation](docs/DATA.md) · [Changelog](CHANGELOG.md) · [Test report](TEST_REPORT.md)
+
+## Limitations and future work
+Small test set, additive noise only, no reverberation and no listening study. Next: a larger held-out set, reverberant conditions, and comparison with a larger pretrained model.
+
+## License
+Code: MIT ([LICENSE](LICENSE)). RNNoise is by Xiph.Org under a BSD licence. Audio samples have their own terms, see [docs/DATA.md](docs/DATA.md).
